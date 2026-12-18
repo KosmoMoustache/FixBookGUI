@@ -6,7 +6,7 @@ pluginManagement {
             name = "Fabric"
             url = uri("https://maven.fabricmc.net/")
             content {
-                includeGroupByRegex("net\\.fabricmc(\\..*)?")
+                includeGroup("net.fabricmc")
             }
         }
         maven {
@@ -50,8 +50,8 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    id("dev.kikugie.stonecutter") version "0.9.8"
-    id("dev.kikugie.loom-back-compat") version "0.4"
+    id("dev.kikugie.stonecutter") version providers.gradleProperty("stonecutter_version").get()
+    id("dev.kikugie.loom-back-compat") version "0.2.1"
 }
 
 fun getVersions(name: String): List<String> {
