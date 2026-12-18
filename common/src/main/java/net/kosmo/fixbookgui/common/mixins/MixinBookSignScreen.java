@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.BookSignScreen;
 import net.minecraft.network.chat.Component;
+import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -68,7 +69,8 @@ public abstract class MixinBookSignScreen extends Screen {
     //~ if >26 'renderBackground' -> 'extractBackground'
     //~ if >26 'GuiGraphics;blit' -> 'GuiGraphicsExtractor;blit'
     //~ if >=26.3 'blaze3d' -> 'renderpearl/api'
-    @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"),
+    //~ if >=26.4 'Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;' -> 'Lnet/minecraft/client/gui/GuiPipeline;'
+    @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"),
             index = 3)
     private int fbg$renderBackgroundBlit(int y) {
         return FixBookGui.getFixedY(this) + y;

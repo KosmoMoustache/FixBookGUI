@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [2.3.0] - 18/12/2026
+
+- Ported to mc 26.4
+
 ## [2.3.0] - 20/09/2026
 
 - Ported to 1.20.1 + Amendment compat
