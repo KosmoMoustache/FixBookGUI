@@ -62,8 +62,8 @@ val commonResources = configurations.create("commonResources") {
     isCanBeConsumed = true
 }
 
-artifacts {
-    afterEvaluate {
+afterEvaluate {
+    artifacts {
         val mainSourceSet = sourceSets.main.get()
         mainSourceSet.java.sourceDirectories.files.forEach {
             add(commonJava.name, it)

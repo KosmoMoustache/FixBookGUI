@@ -4,7 +4,6 @@ plugins {
     id("multiloader-common")
 }
 
-
 val commonJava = configurations.create("commonJava") {
     isCanBeResolved = true
 }
